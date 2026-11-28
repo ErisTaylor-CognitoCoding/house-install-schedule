@@ -238,7 +238,7 @@ HA area names: Living Room (alias Lounge), Kitchen, Master Bedroom, Bedroom 2 (S
 
 | id | What it does | Why |
 |---|---|---|
-| `front_door_motion_show_cameras` | 28 front door motion → Apolosign loads `kitchen-dash/cameras-28?kiosk` for 1 min, then back. | Watch the old house from the kitchen. |
+| ~~`front_door_motion_show_cameras`~~ | Removed with the 28 Courageous retirement (28 Nov 2026); its leftover `unavailable` entity removed from the registry the same evening. | — |
 | `stairs_light_doorbell_after_dark` | Doorbell after sunset → bottom stairs light on 3 min, unless it was already on. Also fires on the polled `sensor.front_door_last_activity_2` (ding < 5 min old). | Ring push can fail. The poll is a 1–2 min fallback. |
 | `lounge_fan_warm_occupied` | Blueprint: Lounge fan at 50 % when occupied and > 22 °C. Stops < 20.5 °C or 5 min empty. | Two thresholds stop chatter. |
 | `lounge_empty_tv_light_off` | Lounge empty 10 min (+5 min sensor hold) → fan light off; if the stick is awake, TV Standby + stick sleep. Skips while the stick plays media (ADB `dumpsys audio`). Rechecks every 5 min. | The radar lost Zero sitting still and killed the TV mid-watch (10 Oct 2026). The androidtv state reads `idle` during playback, so never use it. |
