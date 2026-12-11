@@ -83,7 +83,7 @@ Sources: `index.html` (install guide), `next-week.html` (half-term page), memory
 
 ## 2. Rooms
 
-HA area names: Living Room (alias Lounge), Kitchen, Master Bedroom, Bedroom 2 (Salia's room), Bedroom 3 (aliases Spare Room, Ayub's Room), Hall, Garage, Summer House, Office, Front Door, Front Garden, Back Garden, Bathroom. Two more areas sit on a separate "28 Courageous" floor: 28 Courageous and Cat Shed. That floor is the old house; Marshmellow lives there.
+HA area names: Living Room (alias Lounge), Kitchen, Master Bedroom, Bedroom 2 (Salia's room), Bedroom 3 (aliases Spare Room, Ayub's Room, Bahez Room; Bahez added 11 Dec 2026), Hall, Garage, Summer House, Office, Front Door, Front Garden, Back Garden, Bathroom. Two more areas sit on a separate "28 Courageous" floor: 28 Courageous and Cat Shed. That floor is the old house; Marshmellow lives there.
 
 ### Kitchen
 | | |
