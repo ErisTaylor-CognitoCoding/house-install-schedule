@@ -118,6 +118,7 @@ HA area names: Living Room (alias Lounge), Kitchen, Master Bedroom, Bedroom 2 (S
 | Heat | 20 °C at 06:00, 14 °C at 09:00 — he sleeps cold. |
 | Tablet | `.247` → `bedroom-dash`. Charges from the bed's USB; no socket, no module. |
 | TV | JVC Fire TV only. The Bedroom Fire Stick 4K (`.250`) moved to Bahez's room 11 Dec 2026 (see Bedroom 3). JVC Fire TV (`media_player.bedroom_jvc_fire_tv`, `.221`, confirmed by Zero 28 Nov 2026). `media_player.bedroom_eris_tv_bedroom_tv` is unavailable. |
+| Plug | `Bedroom Plug` (SONOFF S60ZBTPG, IEEE `0xa4c1380e2fdfffff`, firmware 1.0.2, router), `switch.bedroom_plug`, area Master Bedroom. Paired 29 Dec 2026 (Zero: "I just need an on off added to the bedroom dashboard"). Power-on `previous`. Tile "Plug" (tap = toggle) at the end of "Light and fan" on `bedroom-dash`; backup `~/projects/homeassistant/lovelace-bak/bedroom-dash-20261229-bedroomplug.json`. What is plugged into it: not known. No automation uses it. Firmware by hand only (section 1, 10 Dec). |
 | Voice PE | `bedroom_voice` (`.99`, reserved). Zero unplugged it in early Nov because it went off in the night (cause unknown; history gone). Plugged back in 14 Nov 2026: Hey Nova, Nova, Slightly sensitive, aggressive. If it fires at night again, get the time from Zero and read `docker logs -t whisper` for what it heard. |
 
 ### Bedroom 2 (Salia's room — Salia is he/him)
@@ -357,6 +358,7 @@ HA area names: Living Room (alias Lounge), Kitchen, Master Bedroom, Bedroom 2 (S
   - ZBMINI with no installer: Zero flips the lighting breaker off for 10 s and back on; the module pairs on power-up. Don't tell him to press the module.
   - 06P: unplug and replug its USB.
   - **New 06Ps (26 Nov 2026, IEEE `18690a…`/`8c73da…`) paired then left 3–4 s later when join was open to all routers.** Fix: open join on the coordinator only (`{"time":254,"device":"0x00124b0039dfb9cc"}` to `zigbee2mqtt/bridge/request/permit_join`) and hold the button past 5 s until the LED flashes slowly and keeps flashing (one flash = not in pairing mode). Don't run two sessions opening/closing join at once.
+  - **S60ZBTPG plug (recipe, 29 Dec 2026):** Zero plugs it in; a new one is already in pairing mode. Open join for everything (`{"time":254}`) and watch `zigbee2mqtt/bridge/event`: `device_joined` came within 100 s and the interview finished by itself. Then `permit_join` `{"time":0}`, `bridge/request/device/rename` with `homeassistant_rename: true` (gives `switch.<name>`), set `{"power_on_behavior":"previous"}` (factory is `off`) and read it back, HA area with websocket `config/device_registry/update`, then a `tile` with `tap_action: toggle` on the room's dashboard. With join closed it does not join (29 Dec: nothing until join was opened).
   - Close permit_join after. Name the device, set its area, and set detach/power-on per section 3.
   - The pairing date is HA device_registry `created_at`, not the Z2M last-seen time.
 - **DJT11LM cat flap.** It will not take a sensitivity write on this network; don't retry. The template `binary_sensor.kitchen_cat_flap_used` = vibration AND strength ≥ 15. It has not yet caught a real Sox trip.
